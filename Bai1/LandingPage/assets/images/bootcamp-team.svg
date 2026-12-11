@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none" role="img" aria-label="Minh họa lớp học Coding Bootcamp theo mô hình Agile Scrum">
+  <defs>
+    <linearGradient id="roomBg" x1="0" y1="0" x2="640" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#312E81"/>
+    </linearGradient>
+    <filter id="cardDrop" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0F172A" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="420" fill="url(#roomBg)"/>
+  <circle cx="560" cy="60" r="120" fill="#FF6D00" fill-opacity="0.16"/>
+  <circle cx="70" cy="380" r="140" fill="#3B82F6" fill-opacity="0.15"/>
+
+  <!-- Kanban / Scrum Board -->
+  <g filter="url(#cardDrop)">
+    <rect x="52" y="54" width="536" height="312" rx="18" fill="#F8FAFC"/>
+    <!-- Board Top Bar -->
+    <rect x="52" y="54" width="536" height="52" rx="18" fill="#FFFFFF"/>
+    <rect x="52" y="88" width="536" height="18" fill="#FFFFFF"/>
+    <line x1="52" y1="106" x2="588" y2="106" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="76" y="85" fill="#0F172A" font-family="Roboto, sans-serif" font-size="14" font-weight="700">CodeGym Agile Sprint Board</text>
+    <rect x="462" y="68" width="104" height="24" rx="12" fill="#EEF2FF"/>
+    <text x="480" y="84" fill="#272882" font-family="Roboto, sans-serif" font-size="11" font-weight="700">Sprint #10</text>
+
+    <!-- Column 1: Backlog / To Do -->
+    <rect x="72" y="122" width="154" height="224" rx="12" fill="#F1F5F9"/>
+    <text x="86" y="144" fill="#475569" font-family="Roboto, sans-serif" font-size="11.5" font-weight="700">TO DO</text>
+    <rect x="84" y="158" width="130" height="68" rx="10" fill="#FFFFFF"/>
+    <rect x="94" y="170" width="52" height="14" rx="7" fill="#DBEAFE"/>
+    <text x="103" y="180" fill="#1D4ED8" font-family="Roboto, sans-serif" font-size="8.5" font-weight="700">BACKEND</text>
+    <rect x="94" y="192" width="102" height="7" rx="3.5" fill="#334155"/>
+    <rect x="94" y="205" width="76" height="6" rx="3" fill="#94A3B8"/>
+
+    <rect x="84" y="238" width="130" height="68" rx="10" fill="#FFFFFF"/>
+    <rect x="94" y="250" width="56" height="14" rx="7" fill="#FFEDD5"/>
+    <text x="103" y="260" fill="#C2410C" font-family="Roboto, sans-serif" font-size="8.5" font-weight="700">DATABASE</text>
+    <rect x="94" y="272" width="96" height="7" rx="3.5" fill="#334155"/>
+    <rect x="94" y="285" width="64" height="6" rx="3" fill="#94A3B8"/>
+
+    <!-- Column 2: In Progress -->
+    <rect x="242" y="122" width="154" height="224" rx="12" fill="#EEF2FF"/>
+    <text x="256" y="144" fill="#272882" font-family="Roboto, sans-serif" font-size="11.5" font-weight="700">PAIR CODING</text>
+    <rect x="254" y="158" width="130" height="84" rx="10" fill="#FFFFFF"/>
+    <rect x="264" y="170" width="62" height="14" rx="7" fill="#EDE9FE"/>
+    <text x="272" y="180" fill="#6D28D9" font-family="Roboto, sans-serif" font-size="8.5" font-weight="700">REST API</text>
+    <rect x="264" y="192" width="106" height="7" rx="3.5" fill="#0F172A"/>
+    <rect x="264" y="205" width="84" height="6" rx="3" fill="#94A3B8"/>
+    <circle cx="274" cy="226" r="9" fill="#272882"/>
+    <circle cx="288" cy="226" r="9" fill="#FF6D00"/>
+
+    <rect x="254" y="254" width="130" height="74" rx="10" fill="#FFFFFF"/>
+    <rect x="264" y="266" width="58" height="14" rx="7" fill="#DBEAFE"/>
+    <text x="273" y="276" fill="#1D4ED8" font-family="Roboto, sans-serif" font-size="8.5" font-weight="700">REACT UI</text>
+    <rect x="264" y="288" width="94" height="7" rx="3.5" fill="#334155"/>
+    <rect x="264" y="301" width="70" height="6" rx="3" fill="#94A3B8"/>
+
+    <!-- Column 3: Done / Code Reviewed -->
+    <rect x="412" y="122" width="156" height="224" rx="12" fill="#ECFDF5"/>
+    <text x="426" y="144" fill="#047857" font-family="Roboto, sans-serif" font-size="11.5" font-weight="700">DEPLOYED</text>
+    <rect x="424" y="158" width="132" height="74" rx="10" fill="#FFFFFF"/>
+    <circle cx="440" cy="176" r="8" fill="#10B981"/>
+    <path d="M436.5 176L439 178.5L444 173.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="455" y="180" fill="#047857" font-family="Roboto, sans-serif" font-size="10" font-weight="700">Mentor Approved</text>
+    <rect x="434" y="196" width="104" height="7" rx="3.5" fill="#334155"/>
+    <rect x="434" y="209" width="78" height="6" rx="3" fill="#94A3B8"/>
+
+    <rect x="424" y="244" width="132" height="84" rx="10" fill="#272882"/>
+    <text x="438" y="270" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="12" font-weight="700">Hiring Day</text>
+    <text x="438" y="288" fill="#CBD5E1" font-family="Roboto, sans-serif" font-size="10">Demo sản phẩm trực tiếp</text>
+    <rect x="438" y="300" width="90" height="18" rx="9" fill="#FF6D00"/>
+    <text x="451" y="312" fill="#FFFFFF" font-family="Roboto, sans-serif" font-size="9.5" font-weight="700">100% Cam kết</text>
+  </g>
+</svg>
