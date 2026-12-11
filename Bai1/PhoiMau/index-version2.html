@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trello Newsletter — Simplify Your Life (Version 2: Triad)</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+  <!-- Bootstrap Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       BẢNG MÀU 2: PHỐI MÀU TAM GIÁC (TRIAD) — TỪ ADOBE COLOR
+       Mã màu: #007BED, #DAED00, #ED190D, #336798, #696E37
+       Phong cách: Tương phản cao, tươi mới, năng động
+       ========================================================================== */
+    :root {
+      /* 5 mã màu Triad từ Adobe Color */
+      --triad-blue: #007BED;           /* Electric Blue - Nhấn thương hiệu & gradient banner */
+      --triad-lime: #DAED00;           /* Vibrant Lime-Yellow - Điểm nhấn nổi bật, badge & nút Hero */
+      --triad-red: #ED190D;            /* Crimson Red - Nút Call-to-Action năng động */
+      --triad-slate: #336798;          /* Deep Steel Blue - Nền Header/Footer & liên kết */
+      --triad-olive: #696E37;          /* Olive Green - Danh mục phụ & cân bằng sắc vàng chanh */
+
+      /* Màu nền & chữ hỗ trợ (đảm bảo tương phản dễ đọc) */
+      --bg-page: #F6F8F3;              /* Nền trang sáng trung tính hài hòa với sắc olive/lime */
+      --bg-card: #FFFFFF;              /* Nền khối nội dung */
+      --tint-blue: #E6F2FE;            /* Tint nhẹ từ #007BED */
+      --tint-lime: #F6F9DF;            /* Tint nhẹ từ #DAED00 / #696E37 */
+      --tint-red: #FDECEB;             /* Tint nhẹ từ #ED190D */
+      --border-subtle: #DCE3D5;        /* Viền card hài hòa */
+      --text-main: #1B2834;            /* Chữ chính (15.1:1 trên nền trắng, 11.5:1 trên #DAED00) */
+      --text-muted: #4E5E6B;           /* Chữ phụ (6.6:1 trên nền trắng) */
+      --text-on-dark: #FFFFFF;         /* Chữ trắng trên nền tối/đậm */
+      --text-footer-muted: #D4E4F4;    /* Chữ phụ trên nền Footer #336798 */
+
+      /* Biến nút bấm & bóng đổ */
+      --btn-cta-bg: var(--triad-red);
+      --btn-cta-hover: #C4140A;
+      --shadow-card: 0 8px 24px rgba(27, 40, 52, 0.08);
+      --shadow-card-hover: 0 14px 32px rgba(51, 103, 152, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      margin: 0;
+      padding: 0;
+    }
+
+    .newsletter-shell {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* Thanh điều hướng nhỏ trên cùng (Pre-header) */
+    .preheader-bar {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .version-switcher a {
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      transition: all 0.2s ease;
+    }
+
+    .version-switcher a.active-ver {
+      background-color: var(--triad-red);
+      color: var(--text-on-dark);
+    }
+
+    .version-switcher a.inactive-ver {
+      background-color: var(--bg-card);
+      color: var(--triad-slate);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .version-switcher a.inactive-ver:hover {
+      background-color: var(--tint-blue);
+    }
+
+    /* 1. HEADER BANNER */
+    .hero-banner {
+      background: linear-gradient(135deg, #214568 0%, var(--triad-slate) 50%, var(--triad-blue) 100%);
+      color: var(--text-on-dark);
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Điểm nhấn sắc độ Triad trên banner */
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--triad-lime) 0%, var(--triad-red) 55%, var(--triad-blue) 100%);
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      bottom: -70px;
+      right: -50px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(218, 237, 0, 0.28) 0%, rgba(218, 237, 0, 0) 70%);
+      pointer-events: none;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--triad-lime);
+      color: var(--text-main);
+      padding: 0.32rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-title {
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .hero-subtitle {
+      color: rgba(255, 255, 255, 0.94);
+      font-size: 1.05rem;
+    }
+
+    /* Nút Hero dùng màu #DAED00 + chữ đậm #1B2834 (tương phản 11.5:1 AAA) */
+    .btn-hero-lime {
+      background-color: var(--triad-lime);
+      color: var(--text-main);
+      font-weight: 800;
+      border: none;
+      padding: 0.72rem 1.45rem;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(27, 40, 52, 0.22);
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-hero-lime:hover {
+      background-color: #C9DB00;
+      color: var(--text-main);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(27, 40, 52, 0.3);
+    }
+
+    /* 2. KHỐI TIN NỔI BẬT (FEATURED STORY) */
+    .featured-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-left: 5px solid var(--triad-red);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .featured-visual {
+      background: linear-gradient(145deg, var(--tint-lime) 0%, #EBF2BE 100%);
+      min-height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.75rem;
+    }
+
+    .badge-featured {
+      background-color: var(--triad-lime);
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.38rem 0.75rem;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    /* 3. DANH SÁCH BÀI VIẾT */
+    .section-heading {
+      color: var(--text-main);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .section-divider {
+      width: 64px;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--triad-blue) 0%, var(--triad-lime) 50%, var(--triad-red) 100%);
+    }
+
+    .article-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .article-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--triad-blue);
+    }
+
+    .article-thumb {
+      height: 132px;
+      background-color: var(--tint-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .article-thumb.tone-olive {
+      background-color: var(--tint-lime);
+    }
+
+    .article-thumb.tone-red {
+      background-color: var(--tint-red);
+    }
+
+    .article-category {
+      color: var(--triad-slate);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .article-category.cat-olive {
+      color: var(--triad-olive);
+    }
+
+    .article-title {
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 1.1rem;
+      line-height: 1.35;
+    }
+
+    .article-excerpt {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .article-link {
+      color: var(--triad-slate);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .article-link:hover {
+      color: var(--triad-red);
+      text-decoration: underline;
+    }
+
+    /* Nút bấm chính (Triad Red CTA) */
+    .btn-trello-cta {
+      background-color: var(--btn-cta-bg);
+      color: var(--text-on-dark);
+      border: none;
+      font-weight: 700;
+      padding: 0.7rem 1.4rem;
+      border-radius: 10px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-trello-cta:hover {
+      background-color: var(--btn-cta-hover);
+      color: var(--text-on-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-trello-slate-outline {
+      background-color: transparent;
+      color: var(--triad-slate);
+      border: 2px solid var(--triad-slate);
+      font-weight: 700;
+      padding: 0.64rem 1.4rem;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-trello-slate-outline:hover {
+      background-color: var(--triad-slate);
+      color: var(--text-on-dark);
+    }
+
+    /* 4. KHỐI CALL-TO-ACTION */
+    .cta-section {
+      background: linear-gradient(135deg, var(--tint-lime) 0%, #EEF4F9 100%);
+      border: 1px solid var(--border-subtle);
+      border-top: 4px solid var(--triad-olive);
+      border-radius: 16px;
+    }
+
+    /* Thanh minh họa bảng màu Adobe Color */
+    .palette-strip {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      font-size: 0.82rem;
+    }
+
+    .swatch-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      display: inline-block;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      vertical-align: middle;
+    }
+
+    /* 5. FOOTER */
+    .newsletter-footer {
+      background-color: var(--triad-slate);
+      color: var(--text-on-dark);
+      border-radius: 16px;
+    }
+
+    .newsletter-footer p,
+    .newsletter-footer small {
+      color: var(--text-footer-muted);
+    }
+
+    .newsletter-footer a {
+      color: var(--text-on-dark);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s ease;
+    }
+
+    .newsletter-footer a:hover {
+      color: var(--triad-lime);
+      text-decoration: underline;
+    }
+
+    .social-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.14);
+      color: var(--text-on-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .social-icon-btn:hover {
+      background-color: var(--triad-lime);
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+  <div class="container py-4 py-md-5">
+    <div class="newsletter-shell">
+
+      <!-- PRE-HEADER & CHUYỂN ĐỔI PHIÊN BẢN -->
+      <div class="preheader-bar d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 px-1">
+        <div>
+          <i class="bi bi-envelope-paper me-1"></i>
+          <strong>Trello Newsletter</strong> &bull; Phiên bản 2: <em>Tam giác (Triad)</em>
+        </div>
+        <div class="version-switcher d-flex align-items-center gap-2">
+          <a href="index-version1.html" class="inactive-ver">Version 1 (Monochromatic)</a>
+          <a href="index-version2.html" class="active-ver" aria-current="page">Version 2 (Triad)</a>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           1. HEADER BANNER
+           ================================================================ -->
+      <header class="hero-banner p-4 p-md-5 mb-4">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <!-- Trello-style Logo SVG -->
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <rect width="28" height="28" rx="6" fill="#FFFFFF" />
+                <rect x="5" y="5" width="7.5" height="15" rx="2" fill="#007BED" />
+                <rect x="15.5" y="5" width="7.5" height="10" rx="2" fill="#ED190D" />
+              </svg>
+              <span class="fs-5 fw-bold">Trello</span>
+              <span class="brand-pill ms-2">Triad Edition</span>
+            </div>
+
+            <h1 class="hero-title display-6 mb-3">
+              Simplify your life &amp; organize what matters most
+            </h1>
+            <p class="hero-subtitle mb-4">
+              Khám phá các phương pháp quản lý công việc khoa học, mẫu bảng Kanban tối ưu và mẹo tự động hóa giúp đội ngũ của bạn làm việc hiệu quả hơn mỗi ngày.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="#featured" class="btn btn-hero-lime">
+                Đọc tin nổi bật <i class="bi bi-arrow-down-short ms-1"></i>
+              </a>
+              <a href="#articles" class="btn btn-outline-light fw-semibold px-3 py-2 rounded-3">
+                Xem danh sách bài viết
+              </a>
+            </div>
+          </div>
+
+          <!-- Minh họa Kanban Board SVG (Triad accents) -->
+          <div class="col-lg-5 d-none d-lg-block">
+            <svg viewBox="0 0 320 210" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minh họa bảng quản lý công việc Trello">
+              <rect x="8" y="8" width="304" height="194" rx="14" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+              <!-- Column 1 -->
+              <rect x="24" y="26" width="82" height="158" rx="8" fill="rgba(255,255,255,0.18)"/>
+              <rect x="34" y="38" width="44" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.9"/>
+              <rect x="34" y="56" width="62" height="34" rx="6" fill="#FFFFFF"/>
+              <rect x="42" y="65" width="26" height="5" rx="2.5" fill="#ED190D"/>
+              <rect x="42" y="75" width="44" height="4" rx="2" fill="#B8CDE0"/>
+              <rect x="34" y="98" width="62" height="34" rx="6" fill="#FFFFFF"/>
+              <rect x="42" y="107" width="32" height="5" rx="2.5" fill="#007BED"/>
+              <rect x="42" y="117" width="40" height="4" rx="2" fill="#B8CDE0"/>
+              <!-- Column 2 -->
+              <rect x="119" y="26" width="82" height="132" rx="8" fill="rgba(255,255,255,0.18)"/>
+              <rect x="129" y="38" width="48" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.9"/>
+              <rect x="129" y="56" width="62" height="40" rx="6" fill="#FFFFFF"/>
+              <rect x="137" y="65" width="36" height="5" rx="2.5" fill="#696E37"/>
+              <rect x="137" y="75" width="46" height="4" rx="2" fill="#B8CDE0"/>
+              <rect x="137" y="83" width="30" height="4" rx="2" fill="#DCE3D5"/>
+              <rect x="129" y="104" width="62" height="34" rx="6" fill="#F6F9DF"/>
+              <rect x="137" y="114" width="38" height="5" rx="2.5" fill="#336798"/>
+              <!-- Column 3 -->
+              <rect x="214" y="26" width="82" height="106" rx="8" fill="rgba(255,255,255,0.18)"/>
+              <rect x="224" y="38" width="36" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.9"/>
+              <rect x="224" y="56" width="62" height="56" rx="6" fill="#FFFFFF"/>
+              <circle cx="255" cy="78" r="11" fill="#DAED00"/>
+              <path d="M250 78L253.5 81.5L260.5 74.5" stroke="#1B2834" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="236" y="96" width="38" height="4" rx="2" fill="#B8CDE0"/>
+            </svg>
+          </div>
+        </div>
+      </header>
+
+      <!-- ================================================================
+           2. KHỐI TIN NỔI BẬT (FEATURED STORY)
+           ================================================================ -->
+      <section id="featured" class="mb-5" aria-label="Tin nổi bật">
+        <article class="featured-card">
+          <div class="row g-0 align-items-stretch">
+            <div class="col-md-5 featured-visual">
+              <svg viewBox="0 0 240 180" width="100%" max-width="230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minh họa lập kế hoạch tuần">
+                <rect x="18" y="16" width="204" height="148" rx="14" fill="#FFFFFF" stroke="#DCE3D5" stroke-width="2"/>
+                <rect x="18" y="16" width="204" height="34" rx="14" fill="#336798"/>
+                <rect x="18" y="36" width="204" height="14" fill="#336798"/>
+                <circle cx="38" cy="33" r="5" fill="#DAED00"/>
+                <circle cx="54" cy="33" r="5" fill="#ED190D"/>
+                <rect x="74" y="29" width="84" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
+                <!-- Checklist items -->
+                <rect x="34" y="68" width="16" height="16" rx="4" fill="#007BED"/>
+                <path d="M38 76L41 79L46 73" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="60" y="72" width="128" height="8" rx="4" fill="#1B2834" fill-opacity="0.82"/>
+
+                <rect x="34" y="98" width="16" height="16" rx="4" fill="#696E37"/>
+                <path d="M38 106L41 109L46 103" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="60" y="102" width="104" height="8" rx="4" fill="#4E5E6B" fill-opacity="0.72"/>
+
+                <rect x="34" y="128" width="16" height="16" rx="4" fill="#FDECEB" stroke="#ED190D" stroke-width="1.5"/>
+                <rect x="60" y="132" width="118" height="8" rx="4" fill="#4E5E6B" fill-opacity="0.45"/>
+              </svg>
+            </div>
+            <div class="col-md-7 p-4 p-md-5 d-flex flex-column justify-content-center">
+              <div class="d-flex align-items-center gap-3 mb-2">
+                <span class="badge-featured">Tin nổi bật</span>
+                <small style="color: var(--text-muted);"><i class="bi bi-clock me-1"></i>5 phút đọc</small>
+              </div>
+              <h2 class="h3 fw-bold mb-3" style="color: var(--text-main);">
+                Bí quyết sắp xếp toàn bộ tuần làm việc chỉ trong 15 phút với Trello
+              </h2>
+              <p class="mb-4" style="color: var(--text-muted);">
+                Thay vì bị quá tải bởi hàng chục ghi chú rời rạc, hãy áp dụng mô hình 3 cột kinh điển kết hợp nhãn ưu tiên và nhắc nhở tự động để giữ mọi đầu việc trong tầm kiểm soát.
+              </p>
+              <div>
+                <a href="#cta" class="btn btn-trello-cta">
+                  Đọc bài viết đầy đủ <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ================================================================
+           3. DANH SÁCH BÀI VIẾT (ARTICLE LIST)
+           ================================================================ -->
+      <section id="articles" class="mb-5" aria-label="Danh sách bài viết">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+          <div>
+            <h2 class="section-heading h3 mb-2">Bài viết chọn lọc trong tuần</h2>
+            <div class="section-divider"></div>
+          </div>
+          <p class="mb-0 small" style="color: var(--text-muted);">
+            Cập nhật xu hướng năng suất &amp; quản trị dự án mới nhất
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Bài viết 1 -->
+          <div class="col-md-6">
+            <article class="article-card d-flex flex-column">
+              <div class="article-thumb">
+                <i class="bi bi-kanban-fill fs-1" style="color: var(--triad-blue);"></i>
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <span class="article-category mb-2">Quản trị dự án</span>
+                <h3 class="article-title mb-2">
+                  5 mẫu bảng Trello giúp tối ưu cuộc họp Daily Standup
+                </h3>
+                <p class="article-excerpt mb-3 flex-grow-1">
+                  Cắt giảm thời gian họp dài dòng bằng cách đồng bộ tiến độ trực quan theo từng thành viên và từng Sprint.
+                </p>
+                <a href="#cta" class="article-link">
+                  Khám phá mẫu bảng <i class="bi bi-arrow-right"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Bài viết 2 -->
+          <div class="col-md-6">
+            <article class="article-card d-flex flex-column">
+              <div class="article-thumb tone-red">
+                <i class="bi bi-lightning-charge-fill fs-1" style="color: var(--triad-red);"></i>
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <span class="article-category cat-olive mb-2">Tự động hóa</span>
+                <h3 class="article-title mb-2">
+                  Tự động hóa công việc lặp lại với quy tắc Butler không cần code
+                </h3>
+                <p class="article-excerpt mb-3 flex-grow-1">
+                  Thiết lập các quy tắc tự động di chuyển thẻ, gán người phụ trách và gửi cảnh báo deadline chỉ với vài cú nhấp chuột.
+                </p>
+                <a href="#cta" class="article-link">
+                  Xem hướng dẫn chi tiết <i class="bi bi-arrow-right"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Bài viết 3 -->
+          <div class="col-md-6">
+            <article class="article-card d-flex flex-column">
+              <div class="article-thumb tone-olive">
+                <i class="bi bi-people-fill fs-1" style="color: var(--triad-olive);"></i>
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <span class="article-category cat-olive mb-2">Làm việc từ xa</span>
+                <h3 class="article-title mb-2">
+                  Cập nhật bất đồng bộ: Giải pháp giúp nhóm Remote tập trung sâu
+                </h3>
+                <p class="article-excerpt mb-3 flex-grow-1">
+                  Cách các đội ngũ phân tán trên nhiều múi giờ duy trì sự minh bạch mà không làm gián đoạn luồng làm việc chuyên sâu.
+                </p>
+                <a href="#cta" class="article-link">
+                  Đọc thêm <i class="bi bi-arrow-right"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Bài viết 4 -->
+          <div class="col-md-6">
+            <article class="article-card d-flex flex-column">
+              <div class="article-thumb">
+                <i class="bi bi-calendar2-check-fill fs-1" style="color: var(--triad-slate);"></i>
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <span class="article-category mb-2">Thói quen cá nhân</span>
+                <h3 class="article-title mb-2">
+                  Xây dựng bảng theo dõi mục tiêu cá nhân &amp; học tập hiệu quả
+                </h3>
+                <p class="article-excerpt mb-3 flex-grow-1">
+                  Biến mục tiêu dài hạn thành các thẻ hành động nhỏ dễ hoàn thành mỗi ngày để duy trì động lực bền vững.
+                </p>
+                <a href="#cta" class="article-link">
+                  Lấy mẫu miễn phí <i class="bi bi-arrow-right"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           4. KHỐI CALL-TO-ACTION
+           ================================================================ -->
+      <section id="cta" class="cta-section p-4 p-md-5 text-center mb-4" aria-label="Kêu gọi hành động">
+        <span class="badge-featured mb-3">Bắt đầu miễn phí</span>
+        <h2 class="h3 fw-bold mb-2" style="color: var(--text-main);">
+          Sẵn sàng đơn giản hóa quy trình làm việc của bạn?
+        </h2>
+        <p class="mx-auto mb-4" style="max-width: 580px; color: var(--text-muted);">
+          Hơn 2 triệu đội ngũ trên toàn cầu đang tin dùng Trello để lập kế hoạch, phối hợp và hoàn thành mục tiêu đúng hạn.
+        </p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a href="#" class="btn btn-trello-cta btn-lg px-4">
+            <i class="bi bi-rocket-takeoff me-2"></i>Dùng thử Trello miễn phí
+          </a>
+          <a href="#" class="btn btn-trello-slate-outline btn-lg px-4">
+            Khám phá kho mẫu bảng
+          </a>
+        </div>
+      </section>
+
+      <!-- CHÚ THÍCH BẢNG MÀU ADOBE COLOR -->
+      <div class="palette-strip p-3 mb-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div>
+          <strong style="color: var(--text-main);">Adobe Color — Bảng màu 2 (Triad):</strong>
+          <span style="color: var(--text-muted);">Tương phản &amp; Năng động</span>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <span><span class="swatch-dot me-1" style="background:#007BED;"></span><code>#007BED</code></span>
+          <span><span class="swatch-dot me-1" style="background:#DAED00;"></span><code>#DAED00</code></span>
+          <span><span class="swatch-dot me-1" style="background:#ED190D;"></span><code>#ED190D</code></span>
+          <span><span class="swatch-dot me-1" style="background:#336798;"></span><code>#336798</code></span>
+          <span><span class="swatch-dot me-1" style="background:#696E37;"></span><code>#696E37</code></span>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           5. FOOTER
+           ================================================================ -->
+      <footer class="newsletter-footer p-4 p-md-5">
+        <div class="row g-4 align-items-center">
+          <div class="col-md-6">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <rect width="28" height="28" rx="6" fill="#007BED" />
+                <rect x="5" y="5" width="7.5" height="15" rx="2" fill="#FFFFFF" />
+                <rect x="15.5" y="5" width="7.5" height="10" rx="2" fill="#DAED00" />
+              </svg>
+              <span class="fw-bold fs-5">Trello</span>
+            </div>
+            <p class="small mb-0">
+              Bạn nhận được bản tin này vì đã đăng ký nhận mẹo năng suất từ Trello Blog.
+            </p>
+          </div>
+
+          <div class="col-md-6 text-md-end">
+            <div class="d-flex justify-content-md-end gap-2 mb-3">
+              <a href="#" class="social-icon-btn" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+              <a href="#" class="social-icon-btn" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+              <a href="#" class="social-icon-btn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+              <a href="#" class="social-icon-btn" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+            </div>
+            <div class="d-flex flex-wrap justify-content-md-end gap-3">
+              <a href="#">Blog</a>
+              <a href="#">Mẫu bảng</a>
+              <a href="#">Trung tâm trợ giúp</a>
+              <a href="#">Hủy đăng ký</a>
+            </div>
+          </div>
+        </div>
+        <hr class="my-4" style="border-color: rgba(255,255,255,0.2);" />
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <small>&copy; 2026 Trello Newsletter Redesign &bull; Bài tập Phối màu với Bootstrap 5 &amp; Adobe Color.</small>
+          <small>Bảng màu Triad</small>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+</body>
+</html>
