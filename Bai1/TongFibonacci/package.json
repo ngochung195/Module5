@@ -1,0 +1,13 @@
+{
+  "name": "tong-fibonacci",
+  "version": "1.0.0",
+  "description": "Chuong trinh TypeScript sinh day so Fibonacci bang de quy va tinh tong",
+  "main": "main.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "tsc && node main.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}
