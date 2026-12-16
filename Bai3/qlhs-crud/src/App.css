@@ -1,0 +1,148 @@
+.container {
+  max-width: 820px;
+  margin: 40px auto;
+  padding: 28px 32px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.container h1 {
+  margin: 0 0 24px;
+  font-size: 28px;
+  color: #111827;
+}
+
+.student-form {
+  margin-bottom: 28px;
+}
+
+.form-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  width: 90px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.form-group input {
+  flex: 1;
+  max-width: 360px;
+  padding: 8px 12px;
+  font-size: 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.error-message {
+  margin: 4px 0 14px 90px;
+  color: #dc2626;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.form-actions {
+  margin-left: 90px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn {
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-submit {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.btn-submit:hover {
+  background-color: #1d4ed8;
+}
+
+.editing-hint {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.student-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.student-table th,
+.student-table td {
+  border: 1px solid #d1d5db;
+  padding: 10px 14px;
+  text-align: left;
+}
+
+.student-table thead th {
+  background-color: #1f2937;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.student-table tbody tr:nth-child(even) {
+  background-color: #f3f4f6;
+}
+
+.student-table tbody tr:hover {
+  background-color: #e5edff;
+}
+
+.student-table tbody tr.selected-row {
+  background-color: #dbeafe;
+}
+
+.empty-row {
+  text-align: center !important;
+  color: #6b7280;
+  font-style: italic;
+  padding: 20px !important;
+}
+
+.action-cell {
+  white-space: nowrap;
+  width: 150px;
+}
+
+.btn-edit {
+  background-color: #f59e0b;
+  color: #ffffff;
+  padding: 6px 12px;
+  margin-right: 8px;
+}
+
+.btn-edit:hover {
+  background-color: #d97706;
+}
+
+.btn-delete {
+  background-color: #ef4444;
+  color: #ffffff;
+  padding: 6px 12px;
+}
+
+.btn-delete:hover {
+  background-color: #dc2626;
+}
