@@ -1,0 +1,58 @@
+.student-container {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+.student-title {
+  margin: 0 0 24px;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-h);
+  text-align: center;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  background: var(--bg);
+}
+
+.student-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 1rem;
+}
+
+.student-table thead {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.student-table th,
+.student-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.student-table th {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.student-table tbody tr:nth-child(even) {
+  background-color: var(--social-bg);
+}
+
+.student-table tbody tr:hover {
+  background-color: rgba(37, 99, 235, 0.08);
+}
+
+.student-table tbody tr:last-child td {
+  border-bottom: none;
+}
