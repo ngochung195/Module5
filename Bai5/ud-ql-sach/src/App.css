@@ -1,0 +1,70 @@
+.container {
+  width: 300px;
+  margin: 40px auto;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+}
+
+.custom-input {
+  padding-bottom: 2%;
+  margin-bottom: 10px;
+}
+
+.custom-input-error label {
+  color: red;
+}
+
+.custom-input-error input {
+  border: 2px solid red;
+  border-radius: 4px;
+}
+
+.error {
+  color: red;
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+
+.width-auto {
+  width: auto;
+}
+
+.flex {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+table {
+  font-family: arial, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 20px;
+}
+
+td,
+th {
+  border: 1px solid #dddddd;
+  text-align: left;
+  padding: 8px;
+}
+
+tr:nth-child(even) {
+  background-color: #dddddd;
+}
