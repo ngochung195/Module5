@@ -1,0 +1,24 @@
+{
+  "books": [
+    {
+      "id": "1",
+      "title": "Clean Code",
+      "quantity": 12
+    },
+    {
+      "id": "2",
+      "title": "You Don't Know JS",
+      "quantity": 8
+    },
+    {
+      "id": "3",
+      "title": "The Pragmatic Programmer",
+      "quantity": 5
+    },
+    {
+      "id": "4",
+      "title": "Designing Data-Intensive Applications",
+      "quantity": 3
+    }
+  ]
+}
