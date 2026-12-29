@@ -1,0 +1,32 @@
+{
+  "contacts": [
+    {
+      "id": "1",
+      "name": "Nguyen Van An",
+      "email": "an.nguyen@example.com",
+      "phone": "0901234567",
+      "image": "https://i.pravatar.cc/150?img=11"
+    },
+    {
+      "id": "2",
+      "name": "Tran Thi Binh",
+      "email": "binh.tran@example.com",
+      "phone": "0912345678",
+      "image": "https://i.pravatar.cc/150?img=5"
+    },
+    {
+      "id": "3",
+      "name": "Le Minh Cuong",
+      "email": "cuong.le@example.com",
+      "phone": "0987654321",
+      "image": "https://i.pravatar.cc/150?img=12"
+    },
+    {
+      "id": "4",
+      "name": "Pham Thu Dung",
+      "email": "dung.pham@example.com",
+      "phone": "0934567890",
+      "image": "https://i.pravatar.cc/150?img=9"
+    }
+  ]
+}
